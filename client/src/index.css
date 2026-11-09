@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: #1c2230; background: #f4f6fa; }
+input, button { font: inherit; padding: 8px 10px; border: 1px solid #c5ccd8; border-radius: 6px; }
+button { background: #2b5fd9; color: #fff; border: 0; cursor: pointer; }
+.auth { max-width: 300px; margin: 15vh auto; display: grid; gap: 8px; }
+.err { color: #b3261e; margin: 0; }
+.app { display: flex; height: 100vh; }
+aside { width: 260px; background: #fff; border-right: 1px solid #dde2ec; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.top { display: flex; gap: 8px; align-items: center; }
+.on { color: #1a7f37; } .off { color: #b3261e; }
+.item { padding: 8px; border-radius: 6px; cursor: pointer; }
+.item:hover, .sel { background: #e8eefb; }
+main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.msg { max-width: 70%; padding: 8px 12px; background: #fff; border-radius: 12px; overflow-wrap: anywhere; align-self: flex-start; }
+.msg.me { background: #2b5fd9; color: #fff; align-self: flex-end; }
+.bar { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #dde2ec; background: #fff; }
+.bar input { flex: 1; }
