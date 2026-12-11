@@ -1,9 +1,33 @@
 services:
   mongo:
     image: mongo:7
-    ports: ["27017:27017"]
+    ports: ["27018:27017"]
+    volumes: [mongo-data:/data/db]
   redis:
     image: redis:7
-    ports: ["6379:6379"]
+    ports: ["6380:6379"]
+  #service gw1
+  gw1: &gw
+    build: ./server
+    restart: on-failure
+    depends_on: [mongo, redis]
+    environment: &gwenv
+      MONGO_URL: mongodb://mongo:27017/chat
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      PORT: "3001"
+      NODE_ID: gw1
 
-
+  #service gw1
+  gw2:
+    <<: *gw
+    environment:
+      <<: *gwenv
+      NODE_ID: gw2
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["8080:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro,z"]
+    depends_on: [gw1, gw2]
+volumes:
+  mongo-data: {}
